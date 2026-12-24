@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إلى زينب ♡</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Cairo&family=Lateef&family=Reem+Kufi&display=swap" rel="stylesheet">
+
+    <style>
+body { background: #050505 !important; color: #f5d77a !important; }
+#welcome, #letters { background: #050505 !important; color: #f5d77a !important; }
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    color: #f5d58a;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #241900, #050505 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.intro-box {
+    text-align: center;
+}
+
+.z-letter {
+    font-size: 90px;
+    color: #ffe6a3;
+    text-shadow:
+        0 0 10px #ffd76a,
+        0 0 25px #ffbd36,
+        0 0 50px #ff9900,
+        0 0 90px #ff7700;
+    animation: goldGlow 2s infinite alternate;
+}
+
+@keyframes goldGlow {
+    from {
+        text-shadow: 0 0 10px #ffd76a, 0 0 25px #ffbd36;
+    }
+    to {
+        text-shadow: 0 0 25px #fff0b0, 0 0 60px #ffbd36, 0 0 100px #ff7700;
+    }
+}
+
+.wait-text,
+#counter {
+    color: #ffe2a0;
+    text-shadow: 0 0 15px #ffbd36, 0 0 35px #ff9900;
+}
+
+.loading-line {
+    box-shadow: 0 0 15px #ffbd36;
+}
+
+#progress {
+    box-shadow: 0 0 15px #ffd76a;
+    transition: width 0.8s ease;
+}
+
+button {
+    box-shadow: 0 0 15px #ffbd36, 0 0 30px #a87824;
+}
+
+.letter {
+    animation: letterGlow 2s infinite alternate;
+}
+
+@keyframes letterGlow {
+    from {
+        box-shadow: 0 0 10px #a87824;
+    }
+    to {
+        box-shadow: 0 0 30px #ffbd36, 0 0 55px #8a5b19;
+    }
+}
+.wait-text {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 30px;
+}
+
+#counter {
+    font-size: 55px;
+    margin: 15px;
+}
+
+.loading-line {
+    width: 220px;
+    height: 5px;
+    background: #393020;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #e8bd62;
+}
+
+#welcome,
+#letters {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#welcome h1 {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 55px;
+    color: #f5d58a;
+    text-shadow: 0 0 20px #c18a2d;
+}
+
+#typing {
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    line-height: 2;
+}
+
+button {
+    background: linear-gradient(135deg, #f5d58a, #a87824);
+    color: #140e03;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.letter {
+    display: none;
+    max-width: 600px;
+    width: 100%;
+    padding: 25px;
+    border: 1px solid #a87824;
+    border-radius: 18px;
+    background: #100e0a;
+    box-shadow: 0 0 25px #5b411b33;
+}
+
+.letter.active {
+    display: block;
+}
+
+.letter:nth-child(1) p {
+    font-family: 'Amiri', serif;
+}
+
+.letter:nth-child(2) p {
+    font-family: 'Aref Ruqaa', serif;
+}
+
+.letter:nth-child(3) p {
+    font-family: 'Lateef', serif;
+    font-size: 25px;
+}
+
+.letter p {
+    font-size: 21px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.navigation {
+    margin-top: 20px;
+}
+    #firework {
+    position: fixed;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+    background: transparent;
+}
+
+.light-launch {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    width: 5px;
+    height: 100px;
+    transform: translateX(-50%);
+    background: linear-gradient(transparent, #fff4bd, #ffb52e);
+    box-shadow: 0 0 15px #ffd76a, 0 0 40px #ff9900;
+    border-radius: 50%;
+    animation: none;
+}
+
+@keyframes launchLight {
+    0% {
+        bottom: -100px;
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 65%;
+        opacity: 1;
+    }
+}
+
+.heart {
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    color: #ffd76a;
+    font-size: 25px;
+    text-shadow: 0 0 10px #ffbd36, 0 0 25px #ff7700;
+    animation: heartExplosion 2s ease-out forwards;
+}
+
+@keyframes heartExplosion {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+#firework.fade-out {
+    animation: fadeFirework 1s forwards;
+}
+
+@keyframes fadeFirework {
+    to {
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="intro">
+        <div class="intro-box">
+
+            <div class="z-letter">𝒁</div>
+
+            <div class="wait-text">انتظري</div>
+
+            <div id="counter">10</div>
+
+            <div class="loading-line">
+                <div id="progress"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="firework">
+        <div class="light-launch"></div>
+        <div id="heart-burst"></div>
+    </div>
+
+    <!-- شاشة الترحيب -->
+    <div id="welcome">
+
+        <h1>زينب</h1>
+
+        <p id="typing"></p>
+
+        <button onclick="openLetters()">
+            افتحي رسائلك ♡
+        </button>
+
+    </div>
+
+    <!-- الرسائل -->
+    <div id="letters">
+
+        <div class="letter active">
+            <h2>رسالة حب</h2>
+            <p>
+                إلى من أحببتها وبكلماتي غازلتها،
+                إلى من عشقتها وسهرت الليل لأجلها،
+                إلى من أسرتني برقتها وطيبة قلبها،
+                يا كل الحياة، يا حبيبتي، يا أجمل حب...
+                أحبك.
+            </p>
+        </div>
+
+        <div class="letter">
+            <h2>رسالة ثانية</h2>
+            <p>
+                أقوى من الخمر تأثيرك على الروح
+                انعد عالسكارة وما ضكت كطره
+                أنا ويا شوفتك داس عله جفني الليل
+                ومو بجدامه داسه بحافر المهره
+                يل تنعس كبل لا يطلع الخفاش
+                أنا بلياك كاسر خاطر الكمره
+                بس بالحلوة اشوفك بالفهاوة تروح
+                وآنه مرافكك عالمره والمُره
+                أنا من ابچي
+                انشف هدومي مو الخدود
+                انكع حالي حال الطالع بمطره
+            </p>
+        </div>
+
+        <div class="letter">
+            <h2>رسالة ثالثة</h2>
+            <p>
+                بيني وبين نفسي اشگد افكر بيك
+                واگول اشمعنى انت الشاغل أظنوني
+                مو اول عشگ خاطر نشل الحال
+                ولا اول جمال اتشوفك عيوني
+                شجاها الروح يمك ذبت الاسرار
+                وليش ارجف عليك وينخطف لوني
+                وحتى الناس گامت تعرف بهل الحال
+                ومو اعرف شگلمن من يسألوني
+                يطبون بصفنتي وعنك ايدورون
+                ويلگوني افكر بيك يلگوني
+            </p>
+        </div>
+
+        <div class="navigation">
+            <button onclick="changeLetter(-1)">السابق</button>
+            <button onclick="changeLetter(1)">التالي</button>
+        </div>
+
+    </div>
+
+    <script>
+        let count = 10;
+
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+
+const intro = document.getElementById("intro");
+const welcome = document.getElementById("welcome");
+const letters = document.getElementById("letters");
+
+const message = "هناك أشخاص لا يشبهون أحداً... وأنتِ واحدة منهم ♡";
+
+let letterIndex = 0;
+
+
+function launchHearts() {
+    const firework = document.getElementById("firework");
+    const burst = document.getElementById("heart-burst");
+
+    if (!firework || !burst) return;
+
+    firework.style.display = "block";
+    const light = firework.querySelector(".light-launch");
+    light.style.animation = "none";
+    void light.offsetWidth;
+    light.style.animation = "launchLight 1s ease-out forwards";
+    firework.classList.remove("fade-out");
+    burst.innerHTML = "";
+
+    setTimeout(() => {
+        for (let i = 0; i < 35; i++) {
+            const heart = document.createElement("span");
+            heart.className = "heart";
+            heart.textContent = "♥";
+
+            const angle = (Math.PI * 2 * i) / 35;
+            const distance = 100 + Math.random() * 180;
+
+            heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+            heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+            burst.appendChild(heart);
+        }
+    }, 900);
+
+    setTimeout(() => firework.classList.add("fade-out"), 2800);
+
+    setTimeout(() => {
+        firework.style.display = "none";
+        firework.classList.remove("fade-out");
+    }, 3900);
+}
+
+function startCountdown() {
+    const timer = setInterval(() => {
+
+        count--;
+
+        counter.textContent = count;
+
+        progress.style.width = ((10 - count) * 10) + "%";
+
+        if (count <= 0) {
+            clearInterval(timer);
+
+            intro.style.display = "none";
+            launchHearts();
+
+            setTimeout(() => {
+                welcome.style.display = "flex";
+                startTyping();
+            }, 3900);
+        }
+
+    }, 1000);
+}
+
+function startTyping() {
+    let i = 0;
+
+    const typing = document.getElementById("typing");
+
+    const typingTimer = setInterval(() => {
+
+        typing.textContent += message.charAt(i);
+
+        i++;
+
+        if (i >= message.length) {
+            clearInterval(typingTimer);
+        }
+
+    }, 90);
+}
+
+function openLetters() {
+    welcome.style.display = "none";
+    letters.style.display = "flex";
+}
+
+function changeLetter(direction) {
+
+    const allLetters = document.querySelectorAll(".letter");
+
+    allLetters[letterIndex].classList.remove("active");
+
+    letterIndex += direction;
+
+    if (letterIndex < 0) {
+        letterIndex = allLetters.length - 1;
+    }
+
+    if (letterIndex >= allLetters.length) {
+        letterIndex = 0;
+    }
+
+    allLetters[letterIndex].classList.add("active");
+}
+
+startCountdown();
+    </script>
+</body>
+</html>
